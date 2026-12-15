@@ -8,3 +8,6 @@ Release after 46
 It contains the change in docker compose instead of db changed to mysql service for kubernates.
 Release next to 50
 Contains edit user portion for PPF.
+
+Relese after 60
+It contains login and Login UI design

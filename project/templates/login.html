@@ -1,37 +1,111 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Mugilan</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mugilan | Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
 </head>
-<body>
+<body class="login-page">
+    <main class="login-layout">
 
-    <h2>User Login</h2>
+        <!-- LEFT SIDE: FAMILY AND MOTIVATIONAL CONTENT -->
+        <section class="brand-panel">
+            <div class="brand-content">
 
-    {% with messages = get_flashed_messages() %}
-        {% for message in messages %}
-            <p>{{ message }}</p>
-        {% endfor %}
-    {% endwith %}
+                <header class="proverb-section">
+                    <h1 lang="ta">சிறு துளி பெரு வெள்ளம்</h1>
+                    <div class="gold-divider"><span></span></div>
+                    <p class="proverb-english">“Small drops make a mighty flood.”</p>
+                </header>
 
-    <form method="POST">
+                <div class="family-section" aria-label="Mugilan family">
+                    <div class="family-member">
+                        <img src="{{ url_for('static', filename='images/husband.png') }}"
+                             alt="Illustrated portrait of Mugilan">
+                        <span>Mugilan</span>
+                    </div>
+                    <div class="family-member">
+                        <img src="{{ url_for('static', filename='images/wife.png') }}"
+                             alt="Illustrated portrait of Tamizharasi">
+                        <span>Tamizharasi</span>
+                    </div>
+                    <div class="family-member">
+                        <img src="{{ url_for('static', filename='images/child1.png') }}"
+                             alt="Illustrated portrait of Sanjeevan">
+                        <span>Sanjeevan</span>
+                    </div>
+                    <div class="family-member">
+                        <img src="{{ url_for('static', filename='images/child2.png') }}"
+                             alt="Illustrated portrait of Agilan">
+                        <span>Agilan</span>
+                    </div>
+                </div>
 
-        <label>Username:</label>
-        <input type="text" name="username" required>
+                <h2 class="dream-line">Dream <i>•</i> Save <i>•</i> Grow</h2>
 
-        <br><br>
+                <div class="message-panel">
+                    <p class="message-tamil" lang="ta">சிறிய சேமிப்புகள், பெரிய நம்பிக்கை.</p>
+                    <p class="message-english">
+                        Sign in to manage your finances and keep moving towards your goals.
+                    </p>
+                </div>
 
-        <label>Password:</label>
-        <input type="password" name="password" required>
+                <footer class="brand-footer" lang="ta">
+                    ஒவ்வொரு சேமிப்பும் ஒரு நல்ல நாளைக்கான தொடக்கம்.
+                </footer>
+            </div>
+        </section>
 
-        <br><br>
+        <!-- RIGHT SIDE: LOGIN FORM -->
+        <section class="form-panel">
+            <div class="login-card">
+                <h2>Welcome back</h2>
+                <p class="form-intro">
+                    Enter your username and password<br class="desktop-break">
+                    to access your account.
+                </p>
 
-        <button type="submit">Login</button>
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        <div class="flash-messages" role="alert">
+                            {% for message in messages %}
+                                <p>{{ message }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
 
-    </form>
+                <form method="POST" class="login-form">
+                    <div class="form-field">
+                        <label for="username">Username</label>
+                        <input type="text"
+                               id="username"
+                               name="username"
+                               placeholder="Enter your username"
+                               autocomplete="username"
+                               required>
+                    </div>
 
-    <p>New user?
-        <a href="{{ url_for('signup') }}">Create an Account</a>
-    </p>
+                    <div class="form-field">
+                        <label for="password">Password</label>
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required>
+                    </div>
 
+                    <button type="submit" class="login-button">Sign in <span>→</span></button>
+                </form>
+
+                <p class="signup-text">
+                    New user?
+                    <a href="{{ url_for('signup') }}">Create an Account</a>
+                </p>
+            </div>
+        </section>
+    </main>
 </body>
 </html>
