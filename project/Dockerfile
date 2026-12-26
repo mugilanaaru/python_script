@@ -7,6 +7,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
+# Application version supplied by Jenkins
+ARG APP_VERSION=development
+ENV APP_VERSION=${APP_VERSION}
+
 EXPOSE 5000
 
 # Use Gunicorn for production serving
