@@ -13,8 +13,11 @@ pipeline {
         }
         stage('Build') {
             steps {
+
+                sh '''APP_VERSION=${VERSION} docker compose -f project/docker-compose.yml build '''
+
                 // Build image as flask_app:latest
-                sh "docker compose -f project/docker-compose.yml build"
+             //   sh "docker compose -f project/docker-compose.yml build"
                 // Tag with Jenkins build number
                 sh "docker tag ${IMAGE_NAME}:latest ${REGISTRY}/${IMAGE_NAME}:${VERSION}"
                 sh "docker tag ${IMAGE_NAME}:latest ${REGISTRY}/${IMAGE_NAME}:latest"
@@ -39,7 +42,8 @@ pipeline {
         }
         stage('Deploy') {
             steps {
-                sh "docker compose -f project/docker-compose.yml up -d"
+                sh '''APP_VERSION=${VERSION} docker compose -f project/docker-compose.yml up -d'''
+            //    sh "docker compose -f project/docker-compose.yml up -d"
             }
         }
     }

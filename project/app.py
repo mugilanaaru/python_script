@@ -16,6 +16,20 @@ from db import get_connection
 app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY", os.urandom(24))
 
+######## Adding this for versioning through jenkins ##########
+# Application version from Jenkins / Docker
+APP_VERSION = os.getenv("APP_VERSION", "development")
+
+
+# Make version available to all HTML templates
+@app.context_processor
+def inject_app_version():
+    return {
+        "app_version": APP_VERSION
+    }
+
+##########################################
+
 #def get_connection():
 #    parser = configparser.ConfigParser()
 #    parser.read("db_config.ini")
